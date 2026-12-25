@@ -6,6 +6,7 @@
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
   const STORAGE_KEY = 'ahmedtalb48chess-site-progress-v1';
   const whitePieces = new Set(['♔', '♕', '♖', '♗', '♘', '♙']);
+  const pieceNames = new Map([['♔', 'ملك أبيض'], ['♕', 'وزير أبيض'], ['♖', 'رخ أبيض'], ['♗', 'فيل أبيض'], ['♘', 'حصان أبيض'], ['♙', 'بيدق أبيض'], ['♚', 'ملك أسود'], ['♛', 'وزير أسود'], ['♜', 'رخ أسود'], ['♝', 'فيل أسود'], ['♞', 'حصان أسود'], ['♟', 'بيدق أسود']]);
   const files = 'abcdefgh';
   const number = value => new Intl.NumberFormat('ar').format(value);
 
@@ -265,27 +266,53 @@
       const col = index % 8;
       const square = document.createElement('button');
       square.type = 'button';
-      square.className = `square ${(row + col) % 2 ? 'dark' : 'light'}`;
+      square.className = `square ${(row + col) % 2 ? 'light' : 'dark'}`;
       if (selectedSquare === index) square.classList.add('selected');
       if (selectedSquare === squareIndex(data.puzzles[activePuzzleLevel][puzzleIndex].from) && index === squareIndex(data.puzzles[activePuzzleLevel][puzzleIndex].to)) square.classList.add('solution-target');
       if (hinted && [data.puzzles[activePuzzleLevel][puzzleIndex].from, data.puzzles[activePuzzleLevel][puzzleIndex].to].includes(squareName(index))) square.classList.add('hint-square');
       square.setAttribute('role', 'gridcell');
-      square.setAttribute('aria-label', `${squareName(index)}${piece ? `، ${piece}` : '، فارغ'}`);
+      square.setAttribute('aria-label', `${squareName(index)}${piece ? `، ${pieceNames.get(piece) || piece}` : '، فارغ'}`);
       square.setAttribute('aria-pressed', String(selectedSquare === index));
       square.textContent = piece;
+      square.draggable = whitePieces.has(piece) && !solvedThisRun;
       square.addEventListener('click', () => clickSquare(index));
+      square.addEventListener('dragstart', event => {
+        if (!whitePieces.has(board[index]) || solvedThisRun) {
+          event.preventDefault();
+          return;
+        }
+        selectedSquare = index;
+        event.dataTransfer?.setData('text/plain', String(index));
+        if (event.dataTransfer) event.dataTransfer.effectAllowed = 'move';
+        $$('.square.selected', boardElement).forEach(item => item.classList.remove('selected'));
+        square.classList.add('selected');
+      });
+      square.addEventListener('dragover', event => {
+        event.preventDefault();
+        if (event.dataTransfer) event.dataTransfer.dropEffect = 'move';
+        square.classList.add('drop-target');
+      });
+      square.addEventListener('dragleave', () => square.classList.remove('drop-target'));
+      square.addEventListener('drop', event => {
+        event.preventDefault();
+        square.classList.remove('drop-target');
+        const from = Number(event.dataTransfer?.getData('text/plain'));
+        if (Number.isInteger(from)) attemptMove(from, index);
+      });
       boardElement.append(square);
     });
   }
 
   function clickSquare(index) {
+    if (solvedThisRun) {
+      $('#puzzle-feedback').textContent = 'أكملت هذا اللغز. أعد الوضعية للتدرب عليه من جديد.';
+      return;
+    }
     const puzzle = data.puzzles[activePuzzleLevel][puzzleIndex];
-    const from = squareIndex(puzzle.from);
-    const to = squareIndex(puzzle.to);
     if (selectedSquare === null) {
       if (whitePieces.has(board[index])) {
         selectedSquare = index;
-        $('#puzzle-feedback').textContent = index === from ? 'اختر مربع الوصول المناسب.' : 'هذه قطعة بيضاء. ابحث عن القطعة التي تحقق هدف اللغز.';
+        $('#puzzle-feedback').textContent = index === squareIndex(puzzle.from) ? 'اختر مربع الوصول المناسب.' : 'هذه قطعة بيضاء. ابحث عن القطعة التي تحقق هدف اللغز.';
         drawBoard();
       } else {
         $('#puzzle-feedback').textContent = 'اختر قطعة بيضاء أولاً.';
@@ -298,18 +325,32 @@
       $('#puzzle-feedback').textContent = '';
       return;
     }
-    if (selectedSquare === from && index === to) {
-      board[to] = board[from];
-      board[from] = '';
+    attemptMove(selectedSquare, index);
+  }
+
+  function attemptMove(fromIndex, toIndex) {
+    if (solvedThisRun) return;
+    const puzzle = data.puzzles[activePuzzleLevel][puzzleIndex];
+    const solutionFrom = squareIndex(puzzle.from);
+    const solutionTo = squareIndex(puzzle.to);
+    if (fromIndex === toIndex) {
+      selectedSquare = null;
+      drawBoard();
+      $('#puzzle-feedback').textContent = '';
+      return;
+    }
+    if (fromIndex === solutionFrom && toIndex === solutionTo) {
+      board[toIndex] = puzzle.promote || board[fromIndex];
+      board[fromIndex] = '';
       selectedSquare = null;
       drawBoard();
       solvePuzzle(puzzle);
       return;
     }
-    if (whitePieces.has(board[index])) {
-      selectedSquare = index;
+    if (whitePieces.has(board[toIndex])) {
+      selectedSquare = toIndex;
       drawBoard();
-      $('#puzzle-feedback').textContent = index === from ? 'هذه القطعة تنفذ الفكرة. اختر مربع الوصول.' : 'جرّب قطعة أخرى؛ راجع هدف اللغز.';
+      $('#puzzle-feedback').textContent = toIndex === solutionFrom ? 'هذه القطعة تنفذ الفكرة. اختر مربع الوصول.' : 'جرّب قطعة أخرى؛ راجع هدف اللغز.';
       return;
     }
     selectedSquare = null;
@@ -398,7 +439,8 @@
     document.body.append(link);
     link.click();
     link.remove();
-    URL.revokeObjectURL(url);
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    $('#save-status').textContent = 'تم تنزيل نسخة احتياطية من تقدمك';
   });
   $('#import-progress-button').addEventListener('click', () => $('#import-progress-file').click());
   $('#import-progress-file').addEventListener('change', async event => {
@@ -438,6 +480,9 @@
   renderLessons();
   renderStats();
   renderPuzzle();
+  window.addEventListener('pagehide', () => {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch { /* Keep the last successful save. */ }
+  });
   const initialPage = location.hash.slice(1);
   if (initialPage && ['home', 'learn', 'puzzles', 'progress'].includes(initialPage)) goTo(initialPage, false);
 })();
