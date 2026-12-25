@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101712">
+  <meta name="description" content="أكاديمية Ahmedtalb48chess لتعلّم الشطرنج من أول حركة إلى اللعب المتقدم، مع دروس وألغاز وحفظ للتقدم.">
+  <title>Ahmedtalb48chess — أكاديمية الشطرنج</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">انتقل إلى المحتوى</a>
+  <header class="topbar">
+    <a class="brand" href="#home" data-page="home" aria-label="Ahmedtalb48chess، الرئيسية">
+      <span class="brand-mark" aria-hidden="true">♞</span>
+      <span class="brand-copy"><strong>Ahmedtalb48chess</strong><small>أكاديمية الشطرنج</small></span>
+    </a>
+    <nav class="main-nav" aria-label="التنقل الرئيسي">
+      <a class="nav-link active" href="#home" data-page="home">الرئيسية</a>
+      <a class="nav-link" href="#learn" data-page="learn">الدروس</a>
+      <a class="nav-link" href="#puzzles" data-page="puzzles">الألغاز</a>
+      <a class="nav-link" href="#progress" data-page="progress">تقدّمي</a>
+    </nav>
+    <div class="profile-chip"><span class="profile-avatar" aria-hidden="true">A</span><span><b>رحلتك بالشطرنج</b><small id="current-level">المبتدئ</small></span></div>
+  </header>
+
+  <main id="main" class="page-wrap">
+    <section class="page active" id="home" aria-labelledby="home-title">
+      <div class="welcome-row">
+        <div><p class="eyebrow">خطوة صغيرة كل يوم</p><h1 id="home-title">ابدأ رحلتك إلى رقعة أقوى</h1><p class="intro-copy">تعلّم القواعد، افهم الخطط، وحلّ الألغاز على مستواك.</p></div>
+        <p class="save-badge"><span class="status-dot"></span><span id="save-status">تقدّمك محفوظ على هذا الجهاز</span></p>
+      </div>
+
+      <section class="hero-card" aria-label="ابدأ التعلّم">
+        <div class="hero-copy"><span class="pill">من المبتدئ إلى المحترف</span><h2>كل نقلة تبدأ بفكرة</h2><p>مسار عربي مرتب يساعدك على بناء أساسك ثم تطوير حسابك التكتيكي والاستراتيجي.</p><button class="button primary" type="button" data-go="learn">افتح الدروس <span aria-hidden="true">←</span></button></div>
+        <div class="hero-board" aria-hidden="true"><span>♜ ♞ ♝ ♛ ♚ ♝ ♞ ♜</span><span>♟ ♟ ♟ ♟ ♟ ♟ ♟ ♟</span><span>· · · · · · · ·</span><span>· · · · · · · ·</span><span>· · · · · · · ·</span><span>· · · · · · · ·</span><span>♙ ♙ ♙ ♙ ♙ ♙ ♙ ♙</span><span>♖ ♘ ♗ ♕ ♔ ♗ ♘ ♖</span></div>
+        <span class="hero-glow" aria-hidden="true"></span>
+      </section>
+
+      <section class="section-block" aria-labelledby="summary-title">
+        <div class="section-heading"><div><p class="eyebrow">مؤشرات رحلتك</p><h2 id="summary-title">ملخّص التقدّم</h2></div><a class="text-link" href="#progress" data-page="progress">التفاصيل <span aria-hidden="true">←</span></a></div>
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-icon">♟</span><div><small>دروس مكتملة</small><strong id="home-lessons">٠</strong></div></article>
+          <article class="stat-card"><span class="stat-icon">♞</span><div><small>ألغاز محلولة</small><strong id="home-puzzles">٠</strong></div></article>
+          <article class="stat-card"><span class="stat-icon">✦</span><div><small>نقاط خبرة</small><strong id="home-xp">٠</strong></div></article>
+          <article class="stat-card"><span class="stat-icon">◷</span><div><small>أيام تدريب متتالية</small><strong id="home-streak">٠</strong></div></article>
+        </div>
+      </section>
+
+      <section class="section-block next-step" aria-labelledby="next-step-title">
+        <div class="section-heading"><div><p class="eyebrow">تابع من حيث وصلت</p><h2 id="next-step-title">خطوتك التالية</h2></div></div>
+        <article class="next-card"><span class="next-emblem" aria-hidden="true">♘</span><div class="next-copy"><small id="next-level">المستوى الأول</small><h3 id="next-lesson-title">رقعة الشطرنج والقطع</h3><p id="next-lesson-summary">تعرف إلى الرقعة والقطع قبل أول نقلة.</p></div><button class="button secondary" id="continue-learning" type="button">تابع الدرس <span aria-hidden="true">←</span></button></article>
+      </section>
+
+      <section class="section-block" aria-labelledby="paths-title">
+        <div class="section-heading"><div><p class="eyebrow">مسارات واضحة</p><h2 id="paths-title">اختر مستواك</h2></div><a class="text-link" href="#learn" data-page="learn">كل الدروس <span aria-hidden="true">←</span></a></div>
+        <div id="home-paths" class="path-grid"></div>
+      </section>
+    </section>
+
+    <section class="page" id="learn" aria-labelledby="learn-title">
+      <header class="page-heading"><p class="eyebrow">تعلّم فكرة وطبّقها</p><h1 id="learn-title">دروس الشطرنج</h1><p class="intro-copy">اختر المستوى، وافتح أي درس. كل الدروس متاحة من البداية.</p></header>
+      <div class="level-tabs" id="lesson-levels" role="tablist" aria-label="مستويات الدروس"></div>
+      <div class="lesson-toolbar"><div><h2 id="lesson-level-title">دروس المبتدئ</h2><span id="lesson-count"></span></div><label class="search-box"><span aria-hidden="true">⌕</span><input id="lesson-search" type="search" placeholder="ابحث في الدروس" aria-label="ابحث في الدروس"></label></div>
+      <div class="learning-layout"><div id="lesson-list" class="lesson-list" aria-live="polite"></div><aside id="lesson-detail" class="detail-card empty-detail"><span class="detail-icon" aria-hidden="true">♟</span><h2>اختر درساً للبدء</h2><p>ستجد الشرح المختصر وسؤال مراجعة في هذه المساحة.</p></aside></div>
+    </section>
+
+    <section class="page" id="puzzles" aria-labelledby="puzzle-title">
+      <header class="page-heading"><p class="eyebrow">فكّر ثم حرّك</p><h1 id="puzzle-title">ألغاز الشطرنج</h1><p class="intro-copy">اختر القطعة البيضاء ثم مربع الوصول. الألغاز مصممة لتدريب فكرة واحدة في كل مرة.</p></header>
+      <div class="level-tabs" id="puzzle-levels" role="tablist" aria-label="مستويات الألغاز"></div>
+      <div class="puzzle-layout">
+        <section class="board-card" aria-label="مساحة اللغز">
+          <div class="board-heading"><div><small id="puzzle-pattern">تدريب</small><h2 id="puzzle-name">اللغز</h2></div><span class="pill" id="puzzle-number">١ من ٣</span></div>
+          <p class="puzzle-prompt" id="puzzle-prompt"></p>
+          <div class="board-frame"><div id="chessboard" class="chessboard" role="grid" aria-label="رقعة شطرنج تفاعلية"></div><div class="file-labels" aria-hidden="true"><span>a</span><span>b</span><span>c</span><span>d</span><span>e</span><span>f</span><span>g</span><span>h</span></div><div class="rank-labels" aria-hidden="true"><span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div></div>
+          <div class="board-actions"><button class="button quiet" id="reset-puzzle" type="button">إعادة الوضعية</button><button class="button quiet" id="show-hint" type="button">أظهر تلميحاً</button><button class="button primary" id="next-puzzle" type="button">اللغز التالي <span aria-hidden="true">←</span></button></div>
+          <p class="feedback" id="puzzle-feedback" aria-live="polite"></p>
+        </section>
+        <aside class="puzzle-side">
+          <article class="detail-card puzzle-info"><span class="pill" id="puzzle-difficulty">المبتدئ</span><h2 id="puzzle-goal">ما النقلة الأفضل؟</h2><p id="puzzle-description"></p><div class="puzzle-score"><span>حللت من هذا المستوى</span><strong id="puzzle-total">٠</strong></div></article>
+          <article class="tip-card"><span class="tip-icon" aria-hidden="true">✦</span><div><b>طريقة التفكير</b><p>افحص الكش، ثم الأخذ، ثم التهديد. بعد ذلك اسأل: ما أفضل رد لدى الخصم؟</p></div></article>
+        </aside>
+      </div>
+    </section>
+
+    <section class="page" id="progress" aria-labelledby="progress-title">
+      <header class="page-heading"><p class="eyebrow">عملك محفوظ محلياً</p><h1 id="progress-title">تقدّمي</h1><p class="intro-copy">إنجازاتك محفوظة في هذا المتصفح، ويمكنك تنزيل نسخة احتياطية منها.</p></header>
+      <div class="stats-grid progress-stats"><article class="stat-card"><span class="stat-icon">♟</span><div><small>الدروس المكتملة</small><strong id="progress-lessons">٠</strong></div></article><article class="stat-card"><span class="stat-icon">♞</span><div><small>الألغاز المحلولة</small><strong id="progress-puzzles">٠</strong></div></article><article class="stat-card"><span class="stat-icon">✦</span><div><small>نقاط الخبرة</small><strong id="progress-xp">٠</strong></div></article><article class="stat-card"><span class="stat-icon">◷</span><div><small>سلسلة التدريب</small><strong id="progress-streak">٠ يوم</strong></div></article></div>
+      <section class="panel progress-panel"><div class="section-heading"><div><p class="eyebrow">الدروس والألغاز</p><h2>إكمال الأكاديمية</h2></div><strong id="progress-percent">٠٪</strong></div><div class="progress-track" role="progressbar" aria-label="نسبة إكمال الأكاديمية" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progress-bar"></span></div><p id="progress-summary" class="muted-copy"></p></section>
+      <section class="panel progress-panel"><div class="section-heading"><div><p class="eyebrow">هذا الأسبوع</p><h2>أيام التدريب</h2></div><span class="muted-copy" id="week-caption"></span></div><div class="week-grid" id="week-grid"></div></section>
+      <section class="panel backup-panel"><div><p class="eyebrow">احتفظ بنسخة من إنجازاتك</p><h2>نسخ التقدم واستعادته</h2><p class="muted-copy">التقدم لا ينتقل تلقائياً بين الأجهزة. نزّل نسخة احتياطية لاستعادتها لاحقاً.</p></div><div class="backup-actions"><button class="button secondary" id="export-progress" type="button">تنزيل النسخة</button><button class="button secondary" id="import-progress-button" type="button">استعادة نسخة</button><input id="import-progress-file" type="file" accept="application/json,.json" hidden></div></section>
+      <button class="reset-button" id="reset-progress" type="button">إعادة التقدم المحفوظ</button>
+    </section>
+  </main>
+  <footer class="footer"><span>♞ Ahmedtalb48chess</span><span>تدرّب بانتظام، والعب بفكر.</span></footer>
+</body>
+</html>
